@@ -20,17 +20,17 @@ Write-Host "Getting a release information of Office 365......."
 #get release version
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $URI="https://docs.microsoft.com/en-us/officeupdates/update-history-office365-proplus-by-date"
-$HTML = Invoke-WebRequest -Uri $URI
+$HTML = Invoke-WebRequest -Uri $URI -UseBasicParsing
 $result = $HTML.Content
 
 
 #insider channel data
 $InsiderfastURL="https://docs.microsoft.com/en-us/officeupdates/update-history-beta-channel"
-$InsiderfastHTML = Invoke-WebRequest -Uri $InsiderfastURL
+$InsiderfastHTML = Invoke-WebRequest -Uri $InsiderfastURL -UseBasicParsing
 $InsiderfastResult = [regex]::matches( $InsiderfastHTML.Content , '(January|February|March|Arpil|May|June|July|August|September|October|November|December)\s\d{1,2},\s\d{4}</strong><br/>\s*Version\s\d{4}\s\(Build\s\d{4,5}\.\d{4,5}\)')
 
 $InsiderslowURL="https://docs.microsoft.com/en-us/officeupdates/update-history-current-channel-preview"
-$InsiderslowHTML = Invoke-WebRequest -Uri $InsiderslowURL
+$InsiderslowHTML = Invoke-WebRequest -Uri $InsiderslowURL -UseBasicParsing
 $InsiderslowResult = [regex]::matches( $InsiderslowHTML.Content , '(January|February|March|Arpil|May|June|July|August|September|October|November|December)\s\d{1,2},\s\d{4}</strong><br/>\s*Version\s\d{4}\s\(Build\s\d{4,5}\.\d{4,5}\)')
 
 $InsiderFastBuild = [regex]::Matches($InsiderfastResult,"Version \d{4} \(Build \d{4,5}\.\d{4,5}\)")
@@ -40,13 +40,13 @@ $InsiderSlowDate = [regex]::Matches($InsiderslowResult,"(January|February|March|
 
 
 #Channel Name
-$nameCurrent = "Currnet Channel (Monthly Channel)"
+$nameCurrent = "Current Channel (Monthly Channel)"
 $nameDeferred = "Semi-Annual Enterprise Channel (Semi-Annual Channel)"
 $nameFirstdeferred = "Semi-Annual Enterprise Channel (Preview) (Semi-Annual Channel (Targeted))"
 $nameInsiderfast = "Beta Channel (Insider Fast)"
 $nameInsiderslow = "Current Channel (Preview) (Insider Slow)"
 $nameDevMain = "DevMain Channel (Dogfood)"
-$nameMonthlyEnt = "Montly Enterprise Channel"
+$nameMonthlyEnt = "Monthly Enterprise Channel"
 
 #CDNBaseUrl
 $CDNBaseUrlCurrent = "http://officecdn.microsoft.com/pr/492350f6-3a01-4f97-b9c0-c7c6ddf67d60"
